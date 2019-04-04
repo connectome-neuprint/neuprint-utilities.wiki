@@ -1,3 +1,5 @@
+This program is run once an hour via crontab.
+
 ## Stored data
 Every hour, an entry is made into the nptest* index of ElasticSearch with metrics data in three categories:
 
