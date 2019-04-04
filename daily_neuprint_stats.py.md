@@ -9,7 +9,19 @@ Here is an [example](http://config.int.janelia.org/config/neuprint_hemibrain/201
 
 Two classes of data are stored:
 ### Top-level
-This is a small set of neuron metrics extracted from NeuPrint via Cypher query:
+This is a small set of neuron metrics retrieved from NeuPrint via Cypher query:
 - 0.5assign: ```{"cypher": "MATCH (n:`hemibrain-Neuron`{status:'0.5assign'}) RETURN count(n)"}```
-- anchor: {"cypher": "MATCH (n:`hemibrain-Neuron`{status:'Anchor'}) RETURN count(n)"}
+- anchor: ```{"cypher": "MATCH (n:`hemibrain-Neuron`{status:'Anchor'}) RETURN count(n)"}```
 - traced: ```{"cypher": "MATCH (n:`hemibrain-Neuron`) WHERE (n.status=\"Roughly traced\" OR n.status=\"Prelim Roughly traced\" OR n.status=\"Traced\") RETURN count(n)"}```
+
+### ROIs
+First, top-level ROIs are retrieved:
+```{"cypher": "MATCH (n:Meta:hemibrain) RETURN n.superLevelRois"}```
+Next, a list of pre- and postsynaptic counts for each ROI is retrieved:
+```{"cypher": "MATCH (n:Meta:hemibrain) RETURN n.roiInfo"}```
+
+For each ROI in the first list retrieved, four metrics are retrieved (ROI "LO" is used as an example below):
+- 0.5assign: ```{"cypher": "MATCH (n:`hemibrain-Neuron`{`LO`:true}) WHERE n.status=\"0.5assign\" RETURN count(n)"}```
+- Anchor: ```{"cypher": "MATCH (n:`hemibrain-Neuron`{`LO`:true}) WHERE n.status=\"Anchor\" RETURN count(n)"}```
+- Complete: ```{"cypher": "MATCH (n:`hemibrain-Neuron`{`LO`:true}) WHERE (n.status=\"Roughly traced\" OR n.status=\"Prelim Roughly traced\" OR n.status=\"Traced\" OR n.status=\"Leaves\") RETURN count(n)"}```
+- Traced: ```{"cypher": "MATCH (n:`hemibrain-Neuron`{`LO`:true}) WHERE (n.status = \"Roughly traced\" OR n.status = \"Prelim Roughly traced\" OR .status = \"Leaves\" OR n.status = \"Traced\") WITH apoc.convert.fromJsonMap(n.roiInfo) AS roiInfo RETURN sum(roiInfo.`LO`.pre), sum(roiInfo.`LO`.post)"}```
