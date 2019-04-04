@@ -2,7 +2,7 @@
 Every hour, an entry is made into the nptest* index of ElasticSearch with metrics data in three categories:
 
 ### Neurons
-These numbers are extracted from NeuPrint via a Cypher query for number of neurons for a specified status. Here is an example query for the number of traced neurons:
+These numbers are retrieved from NeuPrint via a Cypher query for number of neurons for a specified status. Here is an example query for the number of traced neurons:
 
 ```{"cypher": "MATCH (n:`hemibrain-Neuron`{status:'Traced'}) RETURN count(n)"}```
 
@@ -20,7 +20,7 @@ The following metrics are stored:
 NEURONS_TOTAL_traced is also stored, and is the sum of NEURONS_prelim_roughly_traced, NEURONS_roughly_traced, and NEURONS_traced.
 
 ### Totals
-Total metrics for synapses are extracted complete and traced statuses, and further subdivided into pre- and postsynaptic metrics.
+Total metrics for synapses are retrieved complete and traced statuses, and further subdivided into pre- and postsynaptic metrics.
 "Traced" synapses are in one of the following statuses:
 - Prelim Roughly traced
 - Traced
@@ -36,7 +36,7 @@ The metrics above are summations of individual numbers from NeuPrint. Below is a
 
 ```{"cypher": "MATCH (n:`hemibrain-Neuron`{status:'Roughly traced'})-[:Contains]->(:SynapseSet)-[:Contains]->(s:PreSyn) RETURN count(s)"}```
 
-Total pre- and postsynaptic fragments are extracted from NeuPrint via a Cypher query:
+Total pre- and postsynaptic fragments are retrieved from NeuPrint via a Cypher query:
 
 ```{"cypher": "MATCH (n:Meta:hemibrain) RETURN n.totalPreCount, n.totalPostCount"}```
 
