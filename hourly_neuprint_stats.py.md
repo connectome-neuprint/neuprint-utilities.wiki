@@ -1,5 +1,5 @@
 ## Stored data
-Every hour, an entry is made into the nptest* index of ElasticSEarch with metrics data in three categories:
+Every hour, an entry is made into the nptest* index of ElasticSearch with metrics data in three categories:
 
 ### Neurons
 These numbers are extracted from NeuPrint via a Cypher query for number of neurons for a specified status. Here is an example query for the number of traced neurons:
@@ -44,6 +44,12 @@ These are stored in three metrics:
 - TOTAL_pre
 - TOTAL_post
 - TOTAL_synapses, which is the sum of TOTAL_pre and TOTAL_post
+
+Four additional metrics are stored:
+- TOTAL_complete = TOTAL_pre_complete + TOTAL_post_complete
+- TOTAL_traced = TOTAL_pre_traced + TOTAL_post_traced
+- TOTAL_pre_complete_percent is TOTAL_pre_complete as a percentage of TOTAL_pre
+- TOTAL_post_complete_percent is TOTAL_post_complete as a percentage of TOTAL_post
 
 ### Incomplete
 Three metrics are stored:
