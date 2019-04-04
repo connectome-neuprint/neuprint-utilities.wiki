@@ -17,6 +17,7 @@ This is a small set of neuron metrics retrieved from NeuPrint via Cypher query:
 ### ROIs
 First, top-level ROIs are retrieved:
 ```{"cypher": "MATCH (n:Meta:hemibrain) RETURN n.superLevelRois"}```
+
 Next, a list of pre- and postsynaptic counts for each ROI is retrieved:
 ```{"cypher": "MATCH (n:Meta:hemibrain) RETURN n.roiInfo"}```
 
@@ -29,3 +30,16 @@ For each ROI in the first list retrieved, four metrics are retrieved (ROI "LO" i
 Two additional metrics are stores for each ROI:
 - presynaptic_total: presynaptic count from query above
 - postsynaptic_total: postsynaptic count from query above
+
+Each individual ROI is stored as below:
+```
+"(L)AL": {
+"0.5assign": 4005,
+"anchor": 1029,
+"complete": 1064,
+"postsynaptic": 291874,
+"postsynaptic_total": 903654,
+"presynaptic": 75429,
+"presynaptic_total": 168099
+}
+```
