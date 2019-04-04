@@ -12,7 +12,7 @@ Two classes of data are stored:
 This is a small set of neuron metrics retrieved from NeuPrint via Cypher query:
 - 0.5assign: ```{"cypher": "MATCH (n:`hemibrain-Neuron`{status:'0.5assign'}) RETURN count(n)"}```
 - anchor: ```{"cypher": "MATCH (n:`hemibrain-Neuron`{status:'Anchor'}) RETURN count(n)"}```
-- traced: ```{"cypher": "MATCH (n:`hemibrain-Neuron`) WHERE (n.status=\"Roughly traced\" OR n.status=\"Prelim Roughly traced\" OR n.status=\"Traced\") RETURN count(n)"}```
+- traced (broken down into presynaptic ans postsynaptic): ```{"cypher": "MATCH (n:`hemibrain-Neuron`) WHERE (n.status=\"Roughly traced\" OR n.status=\"Prelim Roughly traced\" OR n.status=\"Traced\") RETURN count(n)"}```
 
 ### ROIs
 First, top-level ROIs are retrieved:
@@ -25,3 +25,7 @@ For each ROI in the first list retrieved, four metrics are retrieved (ROI "LO" i
 - Anchor: ```{"cypher": "MATCH (n:`hemibrain-Neuron`{`LO`:true}) WHERE n.status=\"Anchor\" RETURN count(n)"}```
 - Complete: ```{"cypher": "MATCH (n:`hemibrain-Neuron`{`LO`:true}) WHERE (n.status=\"Roughly traced\" OR n.status=\"Prelim Roughly traced\" OR n.status=\"Traced\" OR n.status=\"Leaves\") RETURN count(n)"}```
 - Traced: ```{"cypher": "MATCH (n:`hemibrain-Neuron`{`LO`:true}) WHERE (n.status = \"Roughly traced\" OR n.status = \"Prelim Roughly traced\" OR .status = \"Leaves\" OR n.status = \"Traced\") WITH apoc.convert.fromJsonMap(n.roiInfo) AS roiInfo RETURN sum(roiInfo.`LO`.pre), sum(roiInfo.`LO`.post)"}```
+
+Two additional metrics are stores for each ROI:
+- presynaptic_total: presynaptic count from query above
+- postsynaptic_total: postsynaptic count from query above
