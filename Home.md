@@ -6,4 +6,4 @@ This repo contains two utility ETL programs for use with NeuPrint:
 
 ## Dependencies
 - Module dependencies are in requirements.txt
-- All programs in this repo depend on the (Centralized Configuration system) [https://github.com/JaneliaSciComp/Centralized_Config]
+- All programs in this repo depend on the [Centralized Configuration system](https://github.com/JaneliaSciComp/Centralized_Config)
